@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aarogya Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Hospital navigation">
+        <div class="brand">
+          <span class="brand-mark">+</span>
+          <div>
+            <strong>Aarogya HMS</strong>
+            <small>Command Center</small>
+          </div>
+        </div>
+        <nav class="nav" id="moduleNav"></nav>
+        <div class="shift-card">
+          <span class="eyebrow">Active Shift</span>
+          <strong>Emergency + OPD</strong>
+          <p>28 clinicians online, 6 departments at high readiness.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Friday operations</span>
+            <h1>Hospital Management System</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search">
+              <span data-icon="search"></span>
+              <input id="globalSearch" type="search" placeholder="Search patients, doctors, bills..." />
+            </label>
+            <button class="icon-button" id="themeToggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+              <span data-icon="moon"></span>
+            </button>
+            <button class="primary-button" id="quickAdmit" type="button">
+              <span data-icon="plus"></span>
+              Admit Patient
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <span class="status-pill">Live hospital intelligence</span>
+            <h2>Coordinate care, capacity, medicines, diagnostics, and billing from one operational cockpit.</h2>
+            <p>Built for administrators, doctors, front desk teams, pharmacists, lab operators, and finance desks.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="pulse-grid">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="monitor-card">
+              <small>ICU Load</small>
+              <strong>82%</strong>
+              <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="Key metrics"></section>
+
+        <section class="workspace">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow" id="moduleEyebrow">Overview</span>
+              <h2 id="moduleTitle">Operations Dashboard</h2>
+            </div>
+            <div class="segmented" id="viewMode">
+              <button class="active" type="button" data-mode="table">Table</button>
+              <button type="button" data-mode="insight">Insight</button>
+            </div>
+          </div>
+          <div id="moduleContent"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="recordDialog">
+      <form method="dialog" class="modal" id="recordForm">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">New record</span>
+            <h2 id="dialogTitle">Add Patient</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Close dialog">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div class="form-grid" id="dialogFields"></div>
+        <menu class="modal-actions">
+          <button value="cancel" type="submit">Cancel</button>
+          <button class="primary-button" id="saveRecord" value="default" type="submit">
+            <span data-icon="save"></span>
+            Save Record
+          </button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
